@@ -119,9 +119,18 @@ Output ONLY the post. No explanations, no "here is your post" framing.`;
         });
 
         if (!response.ok) {
-            const err = await response.text();
-            console.error('Anthropic API error:', err);
-            return { statusCode: 502, headers, body: JSON.stringify({ error: 'AI service error. Please try again.' }) };
+            let errBody = {};
+            try { errBody = await response.json(); } catch { errBody = {}; }
+            const status = response.status;
+            let message = 'AI service error. Please try again.';
+            if (status === 401) message = 'Invalid API key. Please check the ANTHROPIC_API_KEY in Netlify environment variables.';
+            else if (status === 403) message = 'API key does not have permission. Please check your Anthropic account.';
+            else if (status === 429) message = 'Rate limit reached. Please wait a moment and try again.';
+            else if (status === 400) message = `Bad request: ${errBody?.error?.message || 'unknown error'}`;
+            else if (status === 404) message = `Model not found: ${errBody?.error?.message || 'check model name'}`;
+            else message = `API error ${status}: ${errBody?.error?.message || 'unknown'}`;
+            console.error('Anthropic API error:', status, JSON.stringify(errBody));
+            return { statusCode: 502, headers, body: JSON.stringify({ error: message }) };
         }
 
         const result = await response.json();
@@ -129,6 +138,6 @@ Output ONLY the post. No explanations, no "here is your post" framing.`;
 
     } catch (err) {
         console.error('Handler error:', err);
-        return { statusCode: 500, headers, body: JSON.stringify({ error: 'Something went wrong. Please try again.' }) };
+        return { statusCode: 500, headers, body: JSON.stringify({ error: `Server error: ${err.message}` }) };
     }
 };
