@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Tools — Edris Al Qurashi</title>
+    <meta name="description" content="Free AI productivity tools for professionals — Executive Email Writer, Meeting Summary Generator, LinkedIn Post Generator. Powered by Claude AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-tools.css">
+</head>
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">EQ</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="tools.html" class="active">AI Tools</a></li>
+            </ul>
+            <a href="tools-ar.html" class="lang-switch">عربي</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ── TOOLS HERO ── -->
+    <section class="tools-hero">
+        <div class="container">
+            <div class="tools-hero-tag">Powered by Claude AI</div>
+            <h1 class="tools-hero-title">Free AI Productivity <span>Tools</span></h1>
+            <p class="tools-hero-sub">// No login &nbsp;·&nbsp; No credits &nbsp;·&nbsp; Arabic &amp; English</p>
+        </div>
+    </section>
+
+    <!-- ── TOOLS SECTION ── -->
+    <section class="tools-section">
+        <div class="container">
+
+            <!-- Tabs -->
+            <div class="tools-tabs">
+                <button class="tool-tab active" data-tool="email">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                    Executive Email
+                </button>
+                <button class="tool-tab" data-tool="meeting">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                    Meeting Summary
+                </button>
+                <button class="tool-tab" data-tool="linkedin">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    LinkedIn Post
+                </button>
+            </div>
+
+            <!-- ═══════════════════════════════ -->
+            <!-- PANEL 1 — EXECUTIVE EMAIL       -->
+            <!-- ═══════════════════════════════ -->
+            <div class="tool-panel active" id="panel-email">
+
+                <!-- Form -->
+                <div class="tool-form-col">
+                    <h3>
+                        <svg style="display:inline;width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                        Executive Email Writer
+                    </h3>
+                    <form id="form-email" autocomplete="off">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" name="senderName" placeholder="Edris Al Qurashi">
+                            </div>
+                            <div class="form-group">
+                                <label>Your Title / Role</label>
+                                <input type="text" name="senderRole" placeholder="AI & Cybersecurity Strategist">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Recipient Name</label>
+                                <input type="text" name="recipientName" placeholder="Mohammed Al Rashid">
+                            </div>
+                            <div class="form-group">
+                                <label>Recipient Role</label>
+                                <input type="text" name="recipientRole" placeholder="CEO, Acme Corp">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Purpose *</label>
+                            <input type="text" name="purpose" placeholder="e.g. Follow up on last week's AI strategy proposal" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Key Points to Cover *</label>
+                            <textarea name="keyPoints" rows="4" placeholder="- Budget approval needed by end of month&#10;- Requesting a 30-min call on Tuesday&#10;- Sharing updated proposal document" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tone</label>
+                                <select name="tone">
+                                    <option value="formal">Formal</option>
+                                    <option value="semi-formal" selected>Semi-formal</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Language</label>
+                                <div class="lang-toggle">
+                                    <label class="selected">
+                                        <input type="radio" name="language" value="en" checked>
+                                        <span>English</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="language" value="ar">
+                                        <span>العربية</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-generate">
+                            <div class="spinner"></div>
+                            <svg class="btn-icon" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span class="btn-text">Generate Email</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Output -->
+                <div class="tool-output-col">
+                    <div class="output-header">
+                        <div class="output-header-title">
+                            <span></span>
+                            output
+                        </div>
+                        <button class="btn-copy" style="display:none">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span class="copy-label">Copy</span>
+                        </button>
+                    </div>
+                    <div class="output-body">
+                        <div class="output-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                            <p>Fill in the form and click Generate to draft your email</p>
+                        </div>
+                        <div class="output-loading">
+                            <div class="loading-ring"></div>
+                            <p>Writing your email<span class="dots"></span></p>
+                        </div>
+                        <div class="output-result"></div>
+                    </div>
+                </div>
+
+            </div><!-- /panel-email -->
+
+
+            <!-- ═══════════════════════════════ -->
+            <!-- PANEL 2 — MEETING SUMMARY       -->
+            <!-- ═══════════════════════════════ -->
+            <div class="tool-panel" id="panel-meeting">
+
+                <!-- Form -->
+                <div class="tool-form-col">
+                    <h3>
+                        <svg style="display:inline;width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        Meeting Summary Generator
+                    </h3>
+                    <form id="form-meeting" autocomplete="off">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Meeting Title</label>
+                                <input type="text" name="title" placeholder="Q2 AI Strategy Review">
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" name="date">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Attendees</label>
+                            <input type="text" name="attendees" placeholder="CEO, CTO, Head of Digital, Strategy Advisor">
+                        </div>
+                        <div class="form-group">
+                            <label>Raw Meeting Notes *</label>
+                            <textarea name="notes" rows="9" placeholder="Paste your rough notes here — bullet points, sentences, shorthand, anything. The AI will organise it for you.&#10;&#10;Example:&#10;- team discussed q2 budget&#10;- ahmed said project delayed 2 weeks&#10;- need to hire 2 devs urgently&#10;- next meeting 15 june" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Output Language</label>
+                            <div class="lang-toggle">
+                                <label class="selected">
+                                    <input type="radio" name="language" value="en" checked>
+                                    <span>English</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="language" value="ar">
+                                    <span>العربية</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-generate">
+                            <div class="spinner"></div>
+                            <svg class="btn-icon" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span class="btn-text">Generate Summary</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Output -->
+                <div class="tool-output-col">
+                    <div class="output-header">
+                        <div class="output-header-title">
+                            <span></span>
+                            output
+                        </div>
+                        <button class="btn-copy" style="display:none">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span class="copy-label">Copy</span>
+                        </button>
+                    </div>
+                    <div class="output-body">
+                        <div class="output-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <p>Paste your meeting notes and get a structured executive summary</p>
+                        </div>
+                        <div class="output-loading">
+                            <div class="loading-ring"></div>
+                            <p>Summarising your meeting<span class="dots"></span></p>
+                        </div>
+                        <div class="output-result"></div>
+                    </div>
+                </div>
+
+            </div><!-- /panel-meeting -->
+
+
+            <!-- ═══════════════════════════════ -->
+            <!-- PANEL 3 — LINKEDIN POST         -->
+            <!-- ═══════════════════════════════ -->
+            <div class="tool-panel" id="panel-linkedin">
+
+                <!-- Form -->
+                <div class="tool-form-col">
+                    <h3>
+                        <svg style="display:inline;width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:var(--accent)" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        LinkedIn Post Generator
+                    </h3>
+                    <form id="form-linkedin" autocomplete="off">
+                        <div class="form-group">
+                            <label>Topic / Main Message *</label>
+                            <input type="text" name="topic" placeholder="e.g. Why most AI strategies fail in the execution phase" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Angle or Opening Hook <span style="color:var(--gray);font-weight:400">(optional)</span></label>
+                            <textarea name="hook" rows="3" placeholder="e.g. I've reviewed 30+ AI transformation projects this year. The #1 reason they fail isn't the technology..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Post Tone</label>
+                                <select name="tone">
+                                    <option value="professional" selected>Professional</option>
+                                    <option value="inspirational">Inspirational</option>
+                                    <option value="educational">Educational</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Include Hashtags</label>
+                                <select name="hashtags">
+                                    <option value="yes" selected>Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Language</label>
+                            <div class="lang-toggle">
+                                <label class="selected">
+                                    <input type="radio" name="language" value="en" checked>
+                                    <span>English</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="language" value="ar">
+                                    <span>العربية</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-generate">
+                            <div class="spinner"></div>
+                            <svg class="btn-icon" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span class="btn-text">Generate Post</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Output -->
+                <div class="tool-output-col">
+                    <div class="output-header">
+                        <div class="output-header-title">
+                            <span></span>
+                            output
+                        </div>
+                        <button class="btn-copy" style="display:none">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span class="copy-label">Copy</span>
+                        </button>
+                    </div>
+                    <div class="output-body">
+                        <div class="output-placeholder">
+                            <svg viewBox="0 0 24 24" fill="currentColor" style="opacity:0.15;width:48px;height:48px;color:var(--accent)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            <p>Enter your topic and we'll write a post that gets engagement</p>
+                        </div>
+                        <div class="output-loading">
+                            <div class="loading-ring"></div>
+                            <p>Crafting your post<span class="dots"></span></p>
+                        </div>
+                        <div class="output-result"></div>
+                    </div>
+                </div>
+
+            </div><!-- /panel-linkedin -->
+
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="container">
+            <div class="footer-social">
+                <a href="#" class="social-icon" aria-label="LinkedIn" data-platform="linkedin">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="X (Twitter)" data-platform="x">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="Instagram" data-platform="instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="TikTok" data-platform="tiktok">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="YouTube" data-platform="youtube">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="Facebook" data-platform="facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+            <p>&copy; 2026 Edris Al Qurashi &nbsp;·&nbsp; Free AI Tools</p>
+        </div>
+    </footer>
+
+    <script src="script-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+exports.handler = async (event) => {
+    const headers = {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Content-Type': 'application/json',
+    };
+
+    if (event.httpMethod === 'OPTIONS') {
+        return { statusCode: 200, headers, body: '' };
+    }
+
+    if (event.httpMethod !== 'POST') {
+        return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
+    }
+
+    const apiKey = process.env.ANTHROPIC_API_KEY;
+    if (!apiKey) {
+        return { statusCode: 500, headers, body: JSON.stringify({ error: 'Service not configured. Please contact the administrator.' }) };
+    }
+
+    let body;
+    try {
+        body = JSON.parse(event.body);
+    } catch {
+        return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid request body.' }) };
+    }
+
+    const { tool, data } = body || {};
+    if (!tool || !data) {
+        return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing required fields.' }) };
+    }
+
+    let system = '';
+    let prompt = '';
+    const lang = data.language === 'ar' ? 'Arabic' : 'English';
+
+    if (tool === 'email') {
+        system = 'You are a senior business communication expert. You write clear, professional, and culturally appropriate emails for executives and business leaders.';
+        prompt = `Write a professional business email in ${lang}.
+
+From: ${data.senderName || 'Sender'} — ${data.senderRole || 'Executive'}
+To: ${data.recipientName || 'Recipient'} — ${data.recipientRole || 'their role'}
+Purpose: ${data.purpose}
+Key points to cover:
+${data.keyPoints}
+Tone: ${data.tone === 'formal' ? 'Formal and authoritative' : 'Semi-formal — warm yet professional'}
+
+Output ONLY the email. Start with Subject: on the first line, then a blank line, then the body. No meta-text, no explanations.`;
+
+    } else if (tool === 'meeting') {
+        system = 'You are an experienced C-suite executive assistant. You transform raw, disorganised meeting notes into crisp, structured summaries that senior leaders can act on immediately.';
+        prompt = `Convert these meeting notes into a structured executive summary in ${lang}.
+
+Meeting: ${data.title || 'Team Meeting'}
+Date: ${data.date || 'Not specified'}
+Attendees: ${data.attendees || 'Not specified'}
+
+Raw Notes:
+${data.notes}
+
+Use this exact structure:
+
+## Meeting Overview
+[2–3 sentence summary of what was discussed and why it matters]
+
+## Key Decisions
+- [Decision 1]
+- [Decision 2]
+
+## Action Items
+| # | Action | Owner | Deadline |
+|---|--------|-------|----------|
+| 1 | ...    | ...   | ...      |
+
+## Key Discussion Points
+- [Point 1]
+- [Point 2]
+
+Write entirely in ${lang}. Be executive-level: concise, specific, actionable.`;
+
+    } else if (tool === 'linkedin') {
+        system = 'You are a top LinkedIn content creator specialising in AI, cybersecurity, leadership, and business strategy for the MENA region. You write posts that get high engagement from senior professionals and executives.';
+        const tones = { professional: 'authoritative and professional', inspirational: 'inspirational and thought-provoking', educational: 'educational and insight-driven' };
+        prompt = `Write a LinkedIn post in ${lang}.
+
+Topic: ${data.topic}
+Tone: ${tones[data.tone] || 'professional'}
+${data.hook ? `Angle / Opening hook: ${data.hook}` : ''}
+Hashtags: ${data.hashtags === 'yes' ? 'Include 3–5 relevant hashtags at the end' : 'No hashtags'}
+
+Guidelines:
+- Start with a strong hook (first line must grab attention — no generic openers)
+- 150–220 words
+- Short paragraphs, one idea per paragraph
+- End with a thought-provoking question or clear call to action
+- Sound like a real senior leader — authentic, not corporate fluff
+
+Output ONLY the post. No explanations, no "here is your post" framing.`;
+
+    } else {
+        return { statusCode: 400, headers, body: JSON.stringify({ error: 'Unknown tool.' }) };
+    }
+
+    try {
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+            method: 'POST',
+            headers: {
+                'x-api-key': apiKey,
+                'anthropic-version': '2023-06-01',
+                'content-type': 'application/json',
+            },
+            body: JSON.stringify({
+                model: 'claude-3-5-haiku-20241022',
+                max_tokens: 1500,
+                system,
+                messages: [{ role: 'user', content: prompt }]
+            })
+        });
+
+        if (!response.ok) {
+            const err = await response.text();
+            console.error('Anthropic API error:', err);
+            return { statusCode: 502, headers, body: JSON.stringify({ error: 'AI service error. Please try again.' }) };
+        }
+
+        const result = await response.json();
+        return { statusCode: 200, headers, body: JSON.stringify({ result: result.content[0].text }) };
+
+    } catch (err) {
+        console.error('Handler error:', err);
+        return { statusCode: 500, headers, body: JSON.stringify({ error: 'Something went wrong. Please try again.' }) };
+    }
+};
