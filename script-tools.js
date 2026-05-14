@@ -158,7 +158,13 @@ async function callAPI(tool, data, panelId, btn) {
             body: JSON.stringify({ tool, data })
         });
 
-        const json = await res.json();
+        let json;
+        const text = await res.text();
+        try {
+            json = JSON.parse(text);
+        } catch {
+            throw new Error(`Server error (${res.status}). Please check back shortly.`);
+        }
 
         if (!res.ok || json.error) {
             throw new Error(json.error || 'Request failed');
