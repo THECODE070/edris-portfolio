@@ -14,7 +14,7 @@ exports.handler = async (event) => {
         return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
     }
 
-    const apiKey = process.env.ANTHROPIC_API_KEY;
+    const apiKey = process.env.CLAUDE_API_KEY;
     if (!apiKey) {
         return { statusCode: 500, headers, body: JSON.stringify({ error: 'Service not configured. Please contact the administrator.' }) };
     }
@@ -111,7 +111,7 @@ Output ONLY the post. No explanations, no "here is your post" framing.`;
                 'content-type': 'application/json',
             },
             body: JSON.stringify({
-                model: 'claude-3-5-haiku-20241022',
+                model: 'claude-haiku-4-5-20251001',
                 max_tokens: 1500,
                 system,
                 messages: [{ role: 'user', content: prompt }]
@@ -123,7 +123,7 @@ Output ONLY the post. No explanations, no "here is your post" framing.`;
             try { errBody = await response.json(); } catch { errBody = {}; }
             const status = response.status;
             let message = 'AI service error. Please try again.';
-            if (status === 401) message = 'Invalid API key. Please check the ANTHROPIC_API_KEY in Netlify environment variables.';
+            if (status === 401) message = 'Invalid API key. Please check the CLAUDE_API_KEY in Netlify environment variables.';
             else if (status === 403) message = 'API key does not have permission. Please check your Anthropic account.';
             else if (status === 429) message = 'Rate limit reached. Please wait a moment and try again.';
             else if (status === 400) message = `Bad request: ${errBody?.error?.message || 'unknown error'}`;
