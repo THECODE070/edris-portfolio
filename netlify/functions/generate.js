@@ -14,10 +14,11 @@ exports.handler = async (event) => {
         return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
     }
 
-    const apiKey = process.env.CLAUDE_API_KEY;
+    const apiKey = process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY;
     if (!apiKey) {
         return { statusCode: 500, headers, body: JSON.stringify({ error: 'Service not configured. Please contact the administrator.' }) };
     }
+    const baseUrl = process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com';
 
     let body;
     try {
@@ -102,21 +103,28 @@ Output ONLY the post. No explanations, no "here is your post" framing.`;
         return { statusCode: 400, headers, body: JSON.stringify({ error: 'Unknown tool.' }) };
     }
 
+    const callAPI = () => fetch(`${baseUrl}/v1/messages`, {
+        method: 'POST',
+        headers: {
+            'x-api-key': apiKey,
+            'anthropic-version': '2023-06-01',
+            'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+            model: 'claude-haiku-4-5-20251001',
+            max_tokens: 1500,
+            system,
+            messages: [{ role: 'user', content: prompt }]
+        })
+    });
+
     try {
-        const response = await fetch('https://api.anthropic.com/v1/messages', {
-            method: 'POST',
-            headers: {
-                'x-api-key': apiKey,
-                'anthropic-version': '2023-06-01',
-                'content-type': 'application/json',
-            },
-            body: JSON.stringify({
-                model: 'claude-haiku-4-5-20251001',
-                max_tokens: 1500,
-                system,
-                messages: [{ role: 'user', content: prompt }]
-            })
-        });
+        let response = await callAPI();
+
+        if (response.status === 529 || response.status === 503) {
+            await new Promise(r => setTimeout(r, 1500));
+            response = await callAPI();
+        }
 
         if (!response.ok) {
             let errBody = {};
@@ -126,6 +134,7 @@ Output ONLY the post. No explanations, no "here is your post" framing.`;
             if (status === 401) message = 'Invalid API key. Please check the CLAUDE_API_KEY in Netlify environment variables.';
             else if (status === 403) message = 'API key does not have permission. Please check your Anthropic account.';
             else if (status === 429) message = 'Rate limit reached. Please wait a moment and try again.';
+            else if (status === 529 || status === 503) message = 'The AI service is momentarily busy. Please wait a few seconds and try again.';
             else if (status === 400) message = `Bad request: ${errBody?.error?.message || 'unknown error'}`;
             else if (status === 404) message = `Model not found: ${errBody?.error?.message || 'check model name'}`;
             else message = `API error ${status}: ${errBody?.error?.message || 'unknown'}`;
